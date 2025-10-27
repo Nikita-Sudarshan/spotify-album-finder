@@ -7,7 +7,8 @@ function App() {
 
   const handleSearch = async () => {
     if (!query) return;
-    const res = await fetch(`/api/search?q=${query}`);
+    const res = await fetch(`http://localhost:10000/api/search?q=${query}`);
+
     const data = await res.json();
     setAlbums(data.items || []);
   };
